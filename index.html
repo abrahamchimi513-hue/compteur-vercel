@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+  <meta charset='utf-8'>
+  <title>Compteur de visites</title>
+</head>
+<body style='font-family: sans-serif; text-align: center; margin-top: 15vh'>
+  <h1 id='msg'>Chargement…</h1>
+  <p>Nombre de visites : <strong id='n'>?</strong></p>
+  <script>
+    fetch('/api/visites')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('msg').textContent = d.message;
+        document.getElementById('n').textContent = d.visites;
+      });
+  </script>
+</body>
+</html>
